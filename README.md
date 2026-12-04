@@ -2,6 +2,46 @@
 
 FastAPI backend and hardware telemetry simulator for monitoring 10 water tanks across a residential society using Firebase Realtime Database.
 
+## Repository structure
+
+```text
+AquaLora/
+├── app/                         # Main FastAPI application
+│   ├── api/
+│   │   ├── deps.py              # Shared API dependencies
+│   │   └── routers/
+│   │       ├── admin.py         # Admin endpoints
+│   │       ├── health.py        # Health endpoint
+│   │       └── telemetry.py     # Gateway telemetry endpoint
+│   ├── core/                    # Settings, Firebase, security, errors, logging
+│   ├── repositories/            # Firebase data access
+│   ├── schemas/                 # Request and response models
+│   ├── services/                # Business logic
+│   └── main.py                  # FastAPI app entry point
+├── backend/                     # Standalone backend skeleton
+│   ├── app/
+│   │   ├── api/v1/              # Versioned API router
+│   │   ├── core/                # Settings, Firebase, security, errors, logging
+│   │   ├── repositories/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   └── main.py              # Run from backend/ with uvicorn app.main:app
+│   ├── tests/
+│   ├── .env.example
+│   └── requirements.txt
+├── simulator/
+│   └── run_simulator.py         # Gateway simulator
+├── tests/                       # Main application test suite
+├── .env.example                 # Root application configuration template
+├── .gitignore
+├── pyproject.toml               # Package, dependencies, and tool configuration
+└── README.md
+```
+
+The root `app/` is the implemented application used by the root-level setup
+commands below. `backend/` is a separate starter skeleton and is not required
+to run the root application.
+
 ## Architecture
 
 Layered clean architecture:
