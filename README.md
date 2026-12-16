@@ -1,4 +1,4 @@
-# AquaLora - Smart Society Water Tank Monitoring System
+# AquaLora - Smart Society Water Tank Monitoring System.
 
 FastAPI backend and hardware telemetry simulator for monitoring 10 water tanks across a residential society using Firebase Realtime Database.
 
